@@ -160,7 +160,7 @@ test('sends through the Brevo API and reports its errors', async () => {
     { email: 'a@b.co', name: 'Asha', message: 'Hi' },
     { from: 'me@x.co', to: 'owner@x.co' },
   );
-  await transport.sendMail(email);
+  assert.equal((await transport.sendMail(email)).messageId, '1');
   assert.equal(request.headers['api-key'], 'key');
   assert.deepEqual(request.body.to, [{ email: 'owner@x.co' }]);
   assert.deepEqual(request.body.replyTo, { email: 'a@b.co', name: 'Asha' });

@@ -83,11 +83,14 @@ export function createMailer(settings) {
     if (!isConfigured) return;
     const jobs = { notification: buildNotification(submission, { isReturning, from, to: notify }) };
     if (shouldThank) jobs['thank-you'] = buildThankYou(submission, { from, replyTo: notify });
+    else console.log('No thank-you email: this address had one in the last 24 hours.');
 
     await Promise.all(
       Object.entries(jobs).map(([kind, email]) =>
         transport
           .sendMail(email)
+          // Accepted is not delivered: the id finds the email in Brevo's own logs.
+          .then((info) => console.log(`Accepted the ${kind} email: ${info?.messageId ?? 'no id'}`))
           .catch((error) => console.error(`Could not send the ${kind} email: ${error.message}`)),
       ),
     );

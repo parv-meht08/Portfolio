@@ -45,7 +45,9 @@ export function connectRouter({
     // nobody can use the form to find out who has written before.
     res.status(201).json({ ok: true });
 
-    if (!result.isDuplicate) {
+    if (result.isDuplicate) {
+      console.log('Connect form: repeat of a recent message, so no emails.');
+    } else {
       sendEmails(submission, result).catch((error) =>
         console.error(`Connect form emails failed: ${error.message}`),
       );

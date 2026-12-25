@@ -30,7 +30,8 @@ export function brevoTransport(apiKey, { fetch = globalThis.fetch } = {}) {
       const { message } = await response.json().catch(() => ({}));
       throw new Error(`Brevo answered ${response.status}: ${message ?? 'no details'}`);
     }
-    return { accepted: [toPerson(to).email] };
+    const { messageId } = await response.json().catch(() => ({}));
+    return { accepted: [toPerson(to).email], messageId };
   };
 
   return {
