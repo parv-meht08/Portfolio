@@ -12,9 +12,9 @@ const { getMeta, paths, person, render } = await import(
   new URL('../dist-ssr/entry-server.js', import.meta.url)
 );
 
-// Vercel provides the production address by itself. Elsewhere, set SITE_URL.
-const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const siteUrl = (process.env.SITE_URL || (host && `https://${host}`) || '').replace(/\/+$/, '');
+// Netlify provides the site's main address as URL. Elsewhere, set SITE_URL.
+const netlifyUrl = process.env.NETLIFY && process.env.URL?.replace(/^http:/, 'https:');
+const siteUrl = (process.env.SITE_URL || netlifyUrl || '').replace(/\/+$/, '');
 
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const meta = (key, name, content) => `<meta ${key}="${name}" content="${escape(content)}" />`;
@@ -69,7 +69,9 @@ async function writePage(url, file, isPage = true) {
   await writeFile(target, html);
 }
 
-await Promise.all(paths.map((url) => writePage(url, path.join(url, 'index.html'))));
+// projects/name.html, not projects/name/index.html: Netlify would redirect the
+// second to an address ending in a slash.
+await Promise.all(paths.map((url) => writePage(url, url === '/' ? 'index.html' : `${url}.html`)));
 await writePage('/404', '404.html', false);
 
 const robots = ['User-agent: *', 'Allow: /'];

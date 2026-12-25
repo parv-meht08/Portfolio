@@ -1,0 +1,22 @@
+# Netlify reads this file by itself. Leave the build settings in its dashboard empty.
+[build]
+  command = "npm run build"
+  publish = "client/dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+  # The API on Render. Public, and built into the site, so changing it needs a new deploy.
+  VITE_API_URL = "https://parv-portfolio-api.onrender.com"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# These file names change whenever their contents do.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

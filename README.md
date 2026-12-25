@@ -66,7 +66,7 @@ A letter is checked, saved to MongoDB, and emailed to you. The visitor gets a sh
 
 ## Deploy
 
-The site goes on Vercel, the API on Render and the data stays in Atlas. All three have free plans. Deploy the API first, because the site needs its address.
+The site goes on Netlify, the API on Render and the data stays in Atlas. All three have free plans. Deploy the API first, because the site needs its address.
 
 ### 1. Email: Brevo
 
@@ -95,26 +95,26 @@ With a Gmail sender, Brevo may show an address of its own to recipients. Replies
 4. Let Render reach the database. On the service, open Connect, then Outbound, and add each address range shown to Network Access in Atlas.
 5. Open `https://YOUR-SERVICE.onrender.com/api/health`. It should say `"database":"connected"`.
 
-### 3. Site: Vercel
+### 3. Site: Netlify
 
-1. On https://vercel.com/new, import the same repository.
-2. Set **Root Directory** to `client`. Leave the build settings alone, as `client/vercel.json` has them.
+1. On https://app.netlify.com, choose to add a new project from GitHub, and pick the same repository.
+2. Leave the base directory empty and the build settings alone. `netlify.toml` has them.
 3. Add the environment variable `VITE_API_URL` with the Render address, such as `https://YOUR-SERVICE.onrender.com`.
 4. Deploy.
 
 ### 4. Connect the two
 
-1. In Render, set `CLIENT_URL` to the site's exact address, such as `https://your-site.vercel.app`, and save.
+1. In Render, set `CLIENT_URL` to the site's exact address, such as `https://your-site.netlify.app`, and save.
 2. Send yourself a letter from the live site. Check that both emails arrive and that it appears in Atlas.
 
-If you add your own domain in Vercel later, change `CLIENT_URL` to match and redeploy the site, so the sitemap and share links use it too.
+If you add your own domain in Netlify later, change `CLIENT_URL` to match and redeploy the site, so the sitemap and share links use it too.
 
 ### Good to know
 
 - Free Render services sleep when idle, and waking up can take a minute. The site wakes the API as a visitor nears the form, and says so if it is still starting.
-- The API accepts one address only, so the form does not work on Vercel's preview links.
-- Changing `VITE_API_URL` needs a new Vercel deployment.
-- On a host other than Vercel, set `SITE_URL` when building. The sitemap, canonical links and share image need it.
+- The API accepts one address only, so the form does not work on Netlify's preview links.
+- Changing `VITE_API_URL` needs a new Netlify deployment.
+- On a host other than Netlify, set `SITE_URL` when building. The sitemap, canonical links and share image need it.
 
 ### If something goes wrong
 
