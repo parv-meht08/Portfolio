@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
 import { duration, ease } from '../../lib/motion.js';
 
 const fold = (delay) => ({ duration: duration.base, ease: ease.inOut, delay });
@@ -7,27 +8,27 @@ const fold = (delay) => ({ duration: duration.base, ease: ease.inOut, delay });
 /** The letter folds in three and leaves. The thank-you is already behind it. */
 function FoldingLetter() {
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       className="sent-paper"
       initial={{ x: 0, y: 0, rotate: 0 }}
       animate={{ x: '110vw', y: '-30vh', rotate: 14 }}
       transition={{ duration: duration.seam / 2, ease: [0.6, 0, 0.9, 0.4], delay: 0.95 }}
     >
-      <motion.div
+      <m.div
         className="sent-panel sent-panel-top"
         initial={{ rotateX: 0 }}
         animate={{ rotateX: -180 }}
         transition={fold(0.1)}
       />
       <div className="sent-panel sent-panel-middle" />
-      <motion.div
+      <m.div
         className="sent-panel sent-panel-bottom"
         initial={{ rotateX: 0 }}
         animate={{ rotateX: 180 }}
         transition={fold(0.45)}
       />
-    </motion.div>
+    </m.div>
   );
 }
 

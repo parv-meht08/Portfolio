@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import { useScrollScene } from '../../hooks/useScrollScene.js';
-import { gsap } from '../../lib/gsap.js';
 import { duration } from '../../lib/motion.js';
 import Word from '../ui/Word.jsx';
 
@@ -104,7 +103,9 @@ export default function ProjectVisual({ visual, showCaption = false }) {
   // In the project list the scroll drives it. On a project's own page it is
   // near the top, so it plays once instead.
   const scrub = !showCaption;
-  useScrollScene(ref, (figure) => {
+  useScrollScene(ref, (figure, { gsap, late }) => {
+    // Don't replay something that is already on screen.
+    if (!scrub && late) return;
     const timeline = gsap.timeline({
       defaults: { ease: scrub ? 'none' : 'site-in-out', duration: 1 },
       scrollTrigger: scrub

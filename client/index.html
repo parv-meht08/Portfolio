@@ -3,13 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Replaced for each page by scripts/prerender.js. Text: src/lib/meta.js -->
     <title>Parv Mehta | Frontend Developer</title>
-    <meta name="description" content="Parv Mehta is a frontend developer at Cygnet One who builds and modernises web interfaces with Vue, React and the MERN stack." />
+    <!--head-->
     <meta name="theme-color" content="#0f3b32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <noscript>
+      <!-- Without JavaScript the seam cannot move, so show the finished page. -->
+      <style>
+        .seam-window,
+        .seam-window-content {
+          transform: none !important;
+        }
+        .seam-track {
+          display: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

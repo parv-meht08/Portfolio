@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react';
+import { animate, useMotionValue, useReducedMotion, useTransform } from 'motion/react';
+import * as m from 'motion/react-m';
 import { ApiError, sendLetter, wakeServer } from '../../lib/api.js';
 import { duration, ease } from '../../lib/motion.js';
 import ContactLinks from './ContactLinks.jsx';
@@ -139,12 +140,12 @@ export default function Connect() {
       ) : (
         <form noValidate onSubmit={onSubmit} className="letter-stage" aria-busy={sending}>
           <Letter era="legacy" {...shared} />
-          <motion.div aria-hidden="true" className="letter-window" style={{ x: windowX }}>
-            <motion.div className="letter-window-content" style={{ x: contentX }}>
+          <m.div aria-hidden="true" className="letter-window" style={{ x: windowX }}>
+            <m.div className="letter-window-content" style={{ x: contentX }}>
               <Letter era="modern" {...shared} />
-            </motion.div>
-          </motion.div>
-          <motion.div aria-hidden="true" className="letter-seam" style={{ x: windowX }} />
+            </m.div>
+          </m.div>
+          <m.div aria-hidden="true" className="letter-seam" style={{ x: windowX }} />
 
           <Letter
             era="live"

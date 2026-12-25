@@ -1,5 +1,6 @@
 import { createContext, use, useCallback, useRef, useState } from 'react';
-import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react';
+import { animate, useMotionValue, useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
 import { Link, useNavigate } from 'react-router';
 import { duration, ease } from '../../lib/motion.js';
 
@@ -42,7 +43,7 @@ export function PageTransitionProvider({ children }) {
   return (
     <TransitionContext value={go}>
       {children}
-      <motion.div
+      <m.div
         aria-hidden="true"
         style={{ x, visibility: label === null ? 'hidden' : 'visible' }}
         className="fixed inset-0 z-50 flex items-end border-x-4 border-marigold bg-bottle px-gutter pb-16 text-mint"
@@ -50,7 +51,7 @@ export function PageTransitionProvider({ children }) {
         <p className="font-display text-[clamp(2.75rem,9.5vw,9.5rem)] leading-[0.92] font-bold tracking-[-0.035em]">
           {label}
         </p>
-      </motion.div>
+      </m.div>
     </TransitionContext>
   );
 }

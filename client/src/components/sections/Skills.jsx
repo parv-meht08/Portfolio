@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence } from 'motion/react';
+import * as m from 'motion/react-m';
 import { projects, skills } from '../../data/portfolio.js';
 import { duration, ease } from '../../lib/motion.js';
 import { TransitionLink } from '../ui/PageTransition.jsx';
@@ -62,7 +63,7 @@ export default function Skills() {
           className="self-start bg-ink p-7 text-mint max-lg:min-h-64 lg:sticky lg:top-10 lg:min-h-80"
         >
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div
+            <m.div
               key={current}
               initial={{ opacity: 0, x: 16 }}
               animate={{ opacity: 1, x: 0 }}
@@ -92,7 +93,7 @@ export default function Skills() {
                   Part of my toolkit, though not listed under a project here.
                 </p>
               )}
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </div>
       </div>

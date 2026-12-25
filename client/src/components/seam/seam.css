@@ -89,3 +89,15 @@
     white-space: nowrap;
   }
 }
+
+/* Phones held sideways: the round grip, so it does not cover the text. */
+@media (max-height: 500px) {
+  .seam-grip {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .seam-label {
+    display: none;
+  }
+}

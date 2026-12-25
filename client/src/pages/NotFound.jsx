@@ -1,7 +1,6 @@
 import SeamStage from '../components/seam/SeamStage.jsx';
 import { TransitionLink } from '../components/ui/PageTransition.jsx';
 import Word from '../components/ui/Word.jsx';
-import { usePageTitle } from '../hooks/usePageTitle.js';
 
 const words = 'This page was never migrated.'.split(' ');
 
@@ -49,6 +48,12 @@ function NotFoundContent({ era }) {
 }
 
 export default function NotFound() {
-  usePageTitle('Page not found');
-  return <SeamStage as="main" renderEra={(era) => <NotFoundContent era={era} />} />;
+  return (
+    <SeamStage
+      as="main"
+      id="content"
+      tabIndex={-1}
+      renderEra={(era) => <NotFoundContent era={era} />}
+    />
+  );
 }

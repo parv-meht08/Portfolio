@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import { certifications, timeline } from '../../data/portfolio.js';
 import { useScrollScene } from '../../hooks/useScrollScene.js';
-import { gsap } from '../../lib/gsap.js';
 import SectionHeading from '../ui/SectionHeading.jsx';
 
 export default function Timeline() {
@@ -9,7 +8,7 @@ export default function Timeline() {
 
   // The line's tip stays level with 60% of the screen, and each entry
   // lights up as the tip reaches it.
-  useScrollScene(ref, (list) => {
+  useScrollScene(ref, (list, { gsap }) => {
     gsap.from(list.querySelector('[data-line]'), {
       scaleY: 0,
       ease: 'none',

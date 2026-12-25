@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import { story, storyEnd } from '../../data/portfolio.js';
 import { useScrollScene } from '../../hooks/useScrollScene.js';
-import { gsap } from '../../lib/gsap.js';
 import SectionHeading from '../ui/SectionHeading.jsx';
 import './about.css';
 
@@ -20,7 +19,7 @@ export default function About() {
   const ref = useRef(null);
 
   // Each edit is made as its line scrolls up: strike out, then write in.
-  useScrollScene(ref, (list) => {
+  useScrollScene(ref, (list, { gsap }) => {
     list.querySelectorAll('li').forEach((row) => {
       const marks = row.querySelectorAll('del, ins');
       if (!marks.length) return;

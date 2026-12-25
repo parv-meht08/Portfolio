@@ -3,19 +3,17 @@ import ProjectVisual from '../components/projects/ProjectVisual.jsx';
 import { TransitionLink } from '../components/ui/PageTransition.jsx';
 import PageHeader from '../components/ui/PageHeader.jsx';
 import { projects } from '../data/portfolio.js';
-import { usePageTitle } from '../hooks/usePageTitle.js';
 import NotFound from './NotFound.jsx';
 
 const buttonClass = 'inline-block rounded-full bg-ink px-7 py-3.5 text-lg font-semibold text-mint';
 
 function Project({ project, next }) {
   const { title, kind, summary, points, tech, liveUrl, repoUrl, visual } = project;
-  usePageTitle(title);
 
   return (
     <>
       <PageHeader />
-      <main>
+      <main id="content" tabIndex={-1}>
         <article className="px-gutter pt-16 pb-24 md:pt-24 md:pb-36">
           <p className="text-lg">{kind}</p>
           <h1 className="mt-3 max-w-[12ch] font-display text-[clamp(2.75rem,9.5vw,9.5rem)] leading-[0.92] font-bold tracking-[-0.035em]">

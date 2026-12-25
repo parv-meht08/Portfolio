@@ -1,16 +1,23 @@
 import { Router } from 'express';
-import { rateLimit } from 'express-rate-limit';
+import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 import { parseSubmission } from '../validate.js';
 
 const WINDOW_MS = 15 * 60 * 1000;
 
-export function connectRouter({ saveSubmission, sendEmails, isDatabaseReady, rateLimitMax = 8 }) {
+export function connectRouter({
+  saveSubmission,
+  sendEmails,
+  isDatabaseReady,
+  clientIpHeader,
+  rateLimitMax = 8,
+}) {
   const router = Router();
 
   router.use(
     rateLimit({
       windowMs: WINDOW_MS,
       limit: rateLimitMax,
+      keyGenerator: (req) => ipKeyGenerator((clientIpHeader && req.get(clientIpHeader)) || req.ip),
       standardHeaders: 'draft-8',
       legacyHeaders: false,
       message: { error: { message: 'That is a lot of letters. Please try again in 15 minutes.' } },

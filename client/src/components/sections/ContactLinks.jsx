@@ -28,7 +28,7 @@ export default function ContactLinks() {
       <p className="text-lg">Or skip the letter</p>
       <a
         href={`mailto:${profile.email}`}
-        className="mt-3 block w-fit font-display text-[8.4vw] leading-[1.1] font-bold tracking-[-0.04em] decoration-[0.05em] underline-offset-[0.12em] hover:underline"
+        className="mt-2 block w-fit py-1.5 font-display text-[8.4vw] leading-[1.1] font-bold tracking-[-0.04em] decoration-[0.05em] underline-offset-[0.12em] hover:underline"
       >
         {profile.email}
       </a>

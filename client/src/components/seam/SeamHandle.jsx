@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { motion, useMotionValueEvent, useTransform } from 'motion/react';
+import { useMotionValueEvent, useTransform } from 'motion/react';
+import * as m from 'motion/react-m';
 
 const STEP = 0.05;
 
@@ -64,8 +65,8 @@ export default function SeamHandle({ seam, containerRef }) {
   };
 
   return (
-    <motion.div className="seam-track" style={{ x: trackX }}>
-      <motion.div
+    <m.div className="seam-track" style={{ x: trackX }}>
+      <m.div
         role="slider"
         tabIndex={0}
         aria-label="Compare the original page with the redesigned one"
@@ -97,7 +98,7 @@ export default function SeamHandle({ seam, containerRef }) {
         <span className="seam-label" aria-hidden="true">
           {used ? `${100 - percent}% migrated` : 'Drag to migrate'}
         </span>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }

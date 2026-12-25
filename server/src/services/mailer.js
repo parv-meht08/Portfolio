@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import { brevoTransport } from './brevo.js';
 
 const escapeHtml = (text) =>
   text.replace(
@@ -38,7 +39,7 @@ export function buildNotification({ email, name, message }, { isReturning, from,
 // only greets by name when it looks like one (no links or adverts).
 const looksLikeName = (name) => /^[\p{L}\p{M}][\p{L}\p{M}' -]{0,39}$/u.test(name);
 
-export function buildThankYou({ email, name }, { from }) {
+export function buildThankYou({ email, name }, { from, replyTo }) {
   const lines = [
     looksLikeName(name) ? `Hi ${name},` : 'Hi there,',
     'Thank you for getting in touch through my portfolio. Your note reached me, and I will write back soon.',
@@ -47,6 +48,8 @@ export function buildThankYou({ email, name }, { from }) {
   return {
     from: { name: 'Parv Mehta', address: from },
     to: email,
+    // Mail services may send from an address of their own.
+    replyTo,
     subject: 'Thank you for getting in touch',
     text: `${lines.join('\n\n')}\n\nParv Mehta`,
     html: layout(`${lines.map(paragraph).join('')}<strong>Parv Mehta</strong>`),
@@ -54,11 +57,9 @@ export function buildThankYou({ email, name }, { from }) {
   };
 }
 
-export function createMailer({ host, port, user, pass, from, notify }) {
-  if (!user || !pass) {
-    console.warn('SMTP_USER or SMTP_PASS is not set in server/.env. Emails will not be sent.');
-  }
-  const transport = nodemailer.createTransport({
+function createTransport({ host, port, user, pass, brevoApiKey }) {
+  if (brevoApiKey) return nodemailer.createTransport(brevoTransport(brevoApiKey));
+  return nodemailer.createTransport({
     host,
     port,
     secure: port === 465,
@@ -69,12 +70,19 @@ export function createMailer({ host, port, user, pass, from, notify }) {
     greetingTimeout: 10_000,
     socketTimeout: 20_000,
   });
+}
+
+export function createMailer(settings) {
+  const { user, pass, brevoApiKey, from, notify } = settings;
+  const isConfigured = Boolean(from && notify && (brevoApiKey || (user && pass)));
+  if (!isConfigured) console.warn('Email is not set up in server/.env, so none will be sent.');
+  const transport = createTransport(settings);
 
   /** Never throws: a saved entry matters more than its emails. */
   return async function sendEmails(submission, { isReturning, shouldThank }) {
-    if (!user || !pass) return;
+    if (!isConfigured) return;
     const jobs = { notification: buildNotification(submission, { isReturning, from, to: notify }) };
-    if (shouldThank) jobs['thank-you'] = buildThankYou(submission, { from });
+    if (shouldThank) jobs['thank-you'] = buildThankYou(submission, { from, replyTo: notify });
 
     await Promise.all(
       Object.entries(jobs).map(([kind, email]) =>

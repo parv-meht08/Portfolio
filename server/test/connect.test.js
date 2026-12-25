@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { after, before, beforeEach, test } from 'node:test';
+import nodemailer from 'nodemailer';
 import { createApp } from '../src/app.js';
+import { brevoTransport } from '../src/services/brevo.js';
 import { buildNotification, buildThankYou } from '../src/services/mailer.js';
 
 let server;
@@ -129,4 +131,40 @@ test('emails escape HTML, reply to the visitor and never relay adverts', () => {
   assert.ok(
     buildThankYou({ ...visitor, name: 'Asha' }, { from: 'me@x.co' }).text.includes('Hi Asha,'),
   );
+});
+
+test('behind Render, each visitor has their own limit', async () => {
+  const limited = await listen({ rateLimitMax: 1, clientIpHeader: 'cf-connecting-ip' });
+  const send = (ip) =>
+    fetch(`http://localhost:${limited.address().port}/api/connect`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': ip },
+      body: JSON.stringify({ email: 'a@b.co' }),
+    }).then(({ status }) => status);
+  const codes = [await send('203.0.113.1'), await send('203.0.113.1'), await send('203.0.113.2')];
+  limited.close();
+  assert.deepEqual(codes, [201, 429, 201]);
+});
+
+test('sends through the Brevo API and reports its errors', async () => {
+  let request;
+  let ok = true;
+  const fakeFetch = async (url, options) => {
+    request = { url, ...options, body: JSON.parse(options.body) };
+    return ok
+      ? new Response('{"messageId":"1"}', { status: 201 })
+      : new Response('{"message":"Key not found"}', { status: 401 });
+  };
+  const transport = nodemailer.createTransport(brevoTransport('key', { fetch: fakeFetch }));
+  const email = buildNotification(
+    { email: 'a@b.co', name: 'Asha', message: 'Hi' },
+    { from: 'me@x.co', to: 'owner@x.co' },
+  );
+  await transport.sendMail(email);
+  assert.equal(request.headers['api-key'], 'key');
+  assert.deepEqual(request.body.to, [{ email: 'owner@x.co' }]);
+  assert.deepEqual(request.body.replyTo, { email: 'a@b.co', name: 'Asha' });
+  assert.ok(request.body.textContent.includes('Hi'));
+  ok = false;
+  await assert.rejects(transport.sendMail(email), /401: Key not found/);
 });

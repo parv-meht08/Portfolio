@@ -1,8 +1,8 @@
 import { useRef } from 'react';
-import { motion, useTransform } from 'motion/react';
+import { useTransform } from 'motion/react';
+import * as m from 'motion/react-m';
 import { useScrollScene } from '../../hooks/useScrollScene.js';
 import { useSeam } from '../../hooks/useSeam.js';
-import { ScrollTrigger } from '../../lib/gsap.js';
 import SeamHandle from './SeamHandle.jsx';
 import './seam.css';
 
@@ -11,7 +11,7 @@ export default function SeamStage({ as: Tag = 'section', className = '', renderE
   const ref = useRef(null);
   const seam = useSeam({ restDesktop: 0.24, restMobile: 0.14 });
 
-  useScrollScene(ref, (stage) => {
+  useScrollScene(ref, (stage, { ScrollTrigger }) => {
     ScrollTrigger.create({
       trigger: stage,
       start: 'top top',
@@ -39,11 +39,11 @@ export default function SeamStage({ as: Tag = 'section', className = '', renderE
   return (
     <Tag ref={ref} className={`seam-stage ${className}`} {...rest}>
       {renderEra('legacy')}
-      <motion.div className="seam-window" style={{ x: windowX }} onFocus={revealFocused}>
-        <motion.div className="seam-window-content" style={{ x: contentX }}>
+      <m.div className="seam-window" style={{ x: windowX }} onFocus={revealFocused}>
+        <m.div className="seam-window-content" style={{ x: contentX }}>
           {renderEra('modern')}
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
       <SeamHandle seam={seam} containerRef={ref} />
     </Tag>
   );

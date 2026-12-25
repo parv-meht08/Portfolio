@@ -13,8 +13,8 @@
   --color-ink: #14201c;
 
   --font-legacy: 'Times New Roman', Times, serif;
-  --font-display: 'Bricolage Grotesque Variable', sans-serif;
-  --font-body: 'Instrument Sans Variable', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Display Fallback', sans-serif;
+  --font-body: 'Instrument Sans Variable', 'Body Fallback', sans-serif;
 
   --spacing-gutter: clamp(1.25rem, 4vw, 4.5rem);
 
@@ -44,6 +44,23 @@
   /* Focused by code after navigation, never by tabbing. */
   [tabindex='-1']:focus {
     outline: none;
+  }
+
+  /* Off screen until it is reached with Tab. */
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 60;
+    padding: 0.75rem 1.25rem;
+    background: var(--color-ink);
+    color: var(--color-mint);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
   }
 
   ::selection {

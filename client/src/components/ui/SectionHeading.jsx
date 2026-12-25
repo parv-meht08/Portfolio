@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import { useScrollScene } from '../../hooks/useScrollScene.js';
-import { gsap } from '../../lib/gsap.js';
 import Word from './Word.jsx';
 
 function Words({ text, era }) {
@@ -15,7 +14,7 @@ function Words({ text, era }) {
 export default function SectionHeading({ id, children, className = '' }) {
   const ref = useRef(null);
 
-  useScrollScene(ref, (heading) => {
+  useScrollScene(ref, (heading, { gsap }) => {
     gsap.fromTo(
       heading,
       { '--seam': '101%' },

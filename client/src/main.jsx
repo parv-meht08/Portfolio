@@ -1,15 +1,19 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
-import '@fontsource-variable/bricolage-grotesque/standard.css';
-import '@fontsource-variable/instrument-sans';
+import './styles/fonts.css';
 import './styles/index.css';
 import App from './App.jsx';
 
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root');
+const app = (
   <StrictMode>
     <BrowserRouter>
       <App />
     </BrowserRouter>
-  </StrictMode>,
+  </StrictMode>
 );
+
+// Built pages arrive with their HTML in place. In development the root is empty.
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);

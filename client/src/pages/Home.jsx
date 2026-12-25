@@ -4,14 +4,12 @@ import Connect from '../components/sections/Connect.jsx';
 import Projects from '../components/sections/Projects.jsx';
 import Skills from '../components/sections/Skills.jsx';
 import Timeline from '../components/sections/Timeline.jsx';
-import { usePageTitle } from '../hooks/usePageTitle.js';
 
 export default function Home() {
-  usePageTitle();
   return (
     <>
       <Hero />
-      <main>
+      <main id="content" tabIndex={-1}>
         <About />
         <Skills />
         <Projects />

@@ -18,6 +18,7 @@ function sendEmails(...args) {
 const app = createApp({
   clientUrl: config.clientUrl,
   isProduction: config.isProduction,
+  clientIpHeader: config.clientIpHeader,
   isDatabaseReady,
   saveSubmission,
   sendEmails,
