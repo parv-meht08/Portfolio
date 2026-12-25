@@ -1,0 +1,252 @@
+.hero {
+  --gutter: var(--spacing-gutter);
+  /* On phones, copy starts to the right of where the seam rests. */
+  --inset: max(22vw, 4.75rem);
+  --title-size: 15.8vw;
+}
+
+/* ---------- Shared skeleton: both eras sit on the same grid ---------- */
+
+.hero-content {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: auto auto auto auto 1fr;
+  row-gap: 1.75rem;
+  padding-top: 1.5rem;
+}
+
+.hero-name,
+.hero-links,
+.hero-intro {
+  margin-left: var(--inset);
+  margin-right: var(--gutter);
+}
+
+.hero-title {
+  margin-inline: var(--gutter);
+  /* Same family in both eras so the spaces between words match too. */
+  font-family: var(--font-display);
+  font-size: var(--title-size);
+  line-height: 0.94;
+}
+
+.hero-facts {
+  margin-left: var(--inset);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    --title-size: min(10.4vw, 19svh);
+  }
+
+  .hero-content {
+    grid-template-columns: 26% 36% 1fr;
+    /* A shared minimum keeps the bottom row level across both eras. */
+    grid-template-rows: auto 1fr minmax(18.5rem, auto);
+    row-gap: clamp(1.5rem, 4svh, 3rem);
+    padding-top: 2rem;
+  }
+
+  .hero-name,
+  .hero-title {
+    grid-column: 1 / -1;
+    margin-left: var(--gutter);
+  }
+
+  .hero-title {
+    align-self: start;
+    max-width: 9em;
+    margin-top: clamp(0.5rem, 3svh, 3rem);
+  }
+
+  .hero-links {
+    margin-left: var(--gutter);
+    margin-right: 0;
+  }
+
+  .hero-intro {
+    margin: 0 clamp(1.5rem, 4vw, 5rem) 3rem 2vw;
+  }
+
+  .hero-facts {
+    margin-left: 0;
+  }
+}
+
+/* ---------- Before ---------- */
+
+.legacy {
+  background: var(--color-legacy-paper);
+  color: #000;
+  font-family: var(--font-legacy);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.legacy .hero-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.legacy a:not(.hero-button) {
+  color: var(--color-legacy-link);
+  text-decoration: underline;
+}
+
+.legacy .hero-links {
+  list-style: disc inside;
+}
+
+.legacy .hero-button {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.2rem 0.6rem;
+  border: 2px outset #dfdfdf;
+  background: var(--color-legacy-grey);
+  color: #000;
+  font-family: Arial, sans-serif;
+  font-size: 0.83rem;
+}
+
+.legacy .hero-button:active {
+  border-style: inset;
+}
+
+.legacy .hero-facts {
+  align-self: start;
+  margin-right: var(--gutter);
+  margin-bottom: 6rem;
+  padding: 2px;
+  border: 2px outset #dfdfdf;
+  background: var(--color-legacy-grey);
+}
+
+.legacy .hero-facts > div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 2px;
+}
+
+.legacy .hero-facts dt,
+.legacy .hero-facts dd {
+  padding: 0.25rem;
+  border: 1px inset #dfdfdf;
+}
+
+.legacy .hero-facts dt {
+  font-weight: 700;
+}
+
+/* ---------- After ---------- */
+
+.modern {
+  background: var(--color-bottle);
+  color: var(--color-mint);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.modern .hero-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.modern .hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.modern .hero-links a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--color-marigold);
+  text-underline-offset: 0.3em;
+}
+
+.modern .hero-intro p {
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+
+.modern .hero-button {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  background: var(--color-mint);
+  color: var(--color-ink);
+  font-weight: 600;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.modern .hero-button:active {
+  transform: scale(0.96);
+}
+
+.modern a:focus-visible {
+  outline: 3px solid var(--color-marigold);
+  outline-offset: 4px;
+}
+
+.modern .hero-facts {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: 1.75rem var(--gutter) 6.5rem 1.5rem;
+  background: var(--color-marigold);
+  color: var(--color-ink);
+}
+
+.modern .hero-facts dt {
+  font-size: 0.95rem;
+}
+
+.modern .hero-facts dd {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .modern .hero-links {
+    display: block;
+  }
+
+  .modern .hero-facts {
+    padding: 2rem var(--gutter) 3rem 2rem;
+  }
+
+  .legacy .hero-facts {
+    margin-bottom: 3rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .modern .hero-button:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modern .hero-button {
+    transition: none;
+  }
+}
+
+/* Tall tablets have the height for the big, five-line headline. */
+@media (min-width: 768px) and (orientation: portrait) {
+  .hero {
+    --title-size: 15.8vw;
+  }
+}

@@ -1,0 +1,347 @@
+.letter-stage {
+  position: relative;
+  display: grid;
+  overflow: clip;
+}
+
+.letter-stage > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.letter-window,
+.letter-window-content {
+  display: grid;
+  min-width: 0;
+  will-change: transform;
+}
+
+.letter-window {
+  overflow: clip;
+}
+
+.letter-seam {
+  pointer-events: none;
+  will-change: transform;
+}
+
+.letter-seam::before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 100%;
+  margin-left: -2px;
+  background: var(--color-marigold);
+}
+
+/* ---------- The three copies share this layout exactly ---------- */
+
+.letter {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  min-height: 100svh;
+  padding: 4rem var(--spacing-gutter);
+  font-family: var(--font-display);
+}
+
+.letter-legacy {
+  background: var(--color-legacy-paper);
+  color: #000;
+}
+
+.letter-modern {
+  background: var(--color-bottle);
+  color: var(--color-mint);
+}
+
+/* Its words are drawn by the copies underneath. */
+.letter-live {
+  position: relative;
+}
+
+.letter-live .letter-ink {
+  opacity: 0;
+}
+
+.letter-title {
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  line-height: 1.1;
+}
+
+.letter-body {
+  display: grid;
+  gap: 0.35em;
+  margin-top: clamp(1.5rem, 4svh, 3rem);
+  font-size: clamp(2rem, 5.6vw, 5.75rem);
+  line-height: 1.12;
+}
+
+.letter-body > p {
+  min-width: 0;
+}
+
+.letter-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  min-height: 9rem;
+  align-content: center;
+  margin-top: 1.5rem;
+}
+
+/* ---------- Blanks ---------- */
+
+.slot {
+  display: inline-grid;
+  max-width: 100%;
+  vertical-align: middle;
+  font-size: 0.86em;
+}
+
+.slot > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding: 0.08em 0.4em 0.12em;
+  border: 2px solid transparent;
+  overflow: hidden;
+  line-height: 1.2;
+  white-space: pre;
+}
+
+.slot-ghost {
+  visibility: hidden;
+}
+
+.slot-ghost.font-display {
+  letter-spacing: -0.03em;
+}
+
+.slot-multiline {
+  font-size: 0.6em;
+}
+
+.slot-multiline > * {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.slot :is(input, textarea) {
+  width: 100%;
+  height: 100%;
+  border: 2px inset #767676;
+  border-radius: 0;
+  background: #fff;
+  color: #000;
+  font-family: var(--font-legacy);
+  resize: none;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-radius var(--duration-base) var(--ease-out);
+}
+
+.slot ::placeholder {
+  color: #666;
+  opacity: 1;
+}
+
+.slot[data-done='true'] :is(input, textarea) {
+  border: 2px solid var(--color-marigold);
+  border-radius: 0.45em;
+  background: var(--color-marigold);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.slot [aria-invalid='true'] {
+  border: 2px solid #b3261e;
+}
+
+.letter-live :focus-visible {
+  outline: 3px solid var(--color-marigold);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-ink);
+}
+
+/* ---------- Send ---------- */
+
+.letter-send {
+  min-width: 10rem;
+  height: 4rem;
+  padding-inline: 2rem;
+  border: 2px outset #dfdfdf;
+  background: var(--color-legacy-grey);
+  color: #000;
+  font-family: Arial, sans-serif;
+  font-size: 1.125rem;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-radius var(--duration-base) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.letter-send[data-done='true'] {
+  border: 2px solid var(--color-ink);
+  border-radius: 2rem;
+  background: var(--color-marigold);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.letter-send:active {
+  transform: scale(0.97);
+}
+
+/* Sits on its own ground, so it reads on either side of the seam. */
+.letter-status {
+  max-width: 100%;
+  padding: 0.5rem 1rem;
+  background: var(--color-ink);
+  color: var(--color-mint);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-stage * {
+    transition: none !important;
+  }
+}
+
+.letter-status[data-error='true'] {
+  border-left: 6px solid var(--color-marigold);
+}
+
+.letter-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* While sending, a seam runs back and forth across the button. */
+.letter-send {
+  position: relative;
+  overflow: hidden;
+}
+
+.letter-send[data-sending='true'] {
+  cursor: progress;
+}
+
+.letter-send[data-sending='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-left: 5px solid var(--color-ink);
+  animation: letter-sending 0.9s cubic-bezier(0.76, 0, 0.18, 1) infinite alternate;
+}
+
+@keyframes letter-sending {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100% - 5px));
+  }
+}
+
+/* ---------- Sent ---------- */
+
+.sent {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  min-height: 100svh;
+  padding: 4rem var(--spacing-gutter);
+  background: var(--color-bottle);
+  color: var(--color-mint);
+  overflow: clip;
+}
+
+.sent-title {
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 11vw, 11rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.sent-text {
+  max-width: 44ch;
+  margin-top: 2rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  text-wrap: pretty;
+}
+
+.sent-paper {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: min(34rem, 80vw);
+  height: min(42rem, 80svh);
+  margin: auto;
+  perspective: 1600px;
+  pointer-events: none;
+}
+
+.sent-panel {
+  position: absolute;
+  inset-inline: 0;
+  height: 33.34%;
+  /* Lines of writing on paper. */
+  background: repeating-linear-gradient(
+      var(--color-mint) 0 1.6rem,
+      color-mix(in srgb, var(--color-ink) 45%, var(--color-mint)) 1.6rem 1.75rem
+    )
+    var(--color-mint);
+}
+
+.sent-panel-top {
+  top: 0;
+  z-index: 1;
+  transform-origin: bottom;
+}
+
+.sent-panel-middle {
+  top: 33.33%;
+}
+
+.sent-panel-bottom {
+  bottom: 0;
+  z-index: 2;
+  transform-origin: top;
+}
+
+/* The back of the paper, seen once a panel has folded over. */
+.sent-panel-top,
+.sent-panel-bottom {
+  transform-style: preserve-3d;
+}
+
+.sent-panel-top::after,
+.sent-panel-bottom::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-marigold);
+  backface-visibility: hidden;
+  transform: rotateX(180deg) translateZ(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-send[data-sending='true']::after {
+    animation: none;
+  }
+}

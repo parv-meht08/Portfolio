@@ -1,0 +1,91 @@
+.seam-stage {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  overflow: clip;
+}
+
+.seam-stage > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.seam-window,
+.seam-window-content {
+  display: grid;
+  min-width: 0;
+  will-change: transform;
+}
+
+.seam-window {
+  overflow: clip;
+}
+
+/* ---------- Seam ---------- */
+
+.seam-track {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.seam-track::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: -2px;
+  width: 4px;
+  background: var(--color-marigold);
+}
+
+.seam-grip {
+  /* Sticky, so it stays in thumb reach when the hero is taller than the screen. */
+  position: sticky;
+  bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1.5rem;
+  border: 3px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-marigold);
+  color: var(--color-ink);
+  cursor: ew-resize;
+  pointer-events: auto;
+  /* Horizontal drags move the seam; vertical swipes still scroll the page. */
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.seam-grip:focus-visible {
+  outline: 3px solid var(--color-mint);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--color-ink);
+}
+
+.seam-label {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .seam-grip {
+    width: 12.5rem;
+    height: 3.5rem;
+  }
+
+  .seam-label {
+    display: inline;
+    font-size: 1rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}

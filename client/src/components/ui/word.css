@@ -1,0 +1,48 @@
+.word {
+  display: inline-grid;
+  align-items: baseline;
+}
+
+.word > span,
+.word::after {
+  grid-area: 1 / 1;
+}
+
+.word::after {
+  content: attr(data-word);
+  visibility: hidden;
+}
+
+.word[data-era='legacy'] > span,
+.word[data-era='modern']::after {
+  font-family: var(--font-legacy);
+  font-size: 0.92em;
+  font-weight: 700;
+}
+
+.word[data-era='modern'] > span,
+.word[data-era='legacy']::after {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* Picking a skill runs a small seam through the word. */
+[aria-pressed='true'] .word[data-era='modern'] > span {
+  animation: word-upgrade var(--duration-base) var(--ease-out);
+}
+
+@keyframes word-upgrade {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  to {
+    clip-path: inset(-10% 0 -10% 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [aria-pressed='true'] .word > span {
+    animation: none;
+  }
+}

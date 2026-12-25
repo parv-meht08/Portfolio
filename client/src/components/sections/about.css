@@ -1,0 +1,20 @@
+/* --mark runs from 0% to 100% as the edit is made (see About.jsx). */
+.story-cut,
+.story-add {
+  --mark: 100%;
+  background-repeat: no-repeat;
+  text-decoration: none;
+}
+
+.story-cut {
+  color: color-mix(in srgb, currentColor 65%, transparent);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 58%;
+  background-size: var(--mark) max(2px, 0.06em);
+}
+
+.story-add {
+  background-image: linear-gradient(var(--color-marigold), var(--color-marigold));
+  background-size: var(--mark) 100%;
+  padding-inline: 0.12em;
+}

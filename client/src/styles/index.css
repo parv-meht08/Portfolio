@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Before */
+  --color-legacy-paper: #ffffff;
+  --color-legacy-grey: #c0c0c0;
+  --color-legacy-link: #0000ee;
+
+  /* After */
+  --color-bottle: #0f3b32;
+  --color-mint: #e6ede7;
+  --color-marigold: #ffb52e;
+  --color-ink: #14201c;
+
+  --font-legacy: 'Times New Roman', Times, serif;
+  --font-display: 'Bricolage Grotesque Variable', sans-serif;
+  --font-body: 'Instrument Sans Variable', sans-serif;
+
+  --spacing-gutter: clamp(1.25rem, 4vw, 4.5rem);
+
+  /* Mirrors lib/motion.js */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 450ms;
+}
+
+@layer base {
+  html {
+    background: var(--color-bottle);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-mint);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  /* Focused by code after navigation, never by tabbing. */
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+
+  ::selection {
+    background: var(--color-marigold);
+    color: var(--color-ink);
+  }
+}
