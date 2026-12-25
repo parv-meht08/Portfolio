@@ -165,6 +165,12 @@ test('sends through the Brevo API and reports its errors', async () => {
   assert.deepEqual(request.body.to, [{ email: 'owner@x.co' }]);
   assert.deepEqual(request.body.replyTo, { email: 'a@b.co', name: 'Asha' });
   assert.ok(request.body.textContent.includes('Hi'));
+  // Brevo rejects an empty headers object, which Nodemailer adds by itself.
+  assert.ok(!('headers' in request.body));
+  await transport.sendMail(
+    buildThankYou({ email: 'a@b.co', name: 'Asha' }, { from: 'me@x.co', replyTo: 'owner@x.co' }),
+  );
+  assert.deepEqual(request.body.headers, { 'Auto-Submitted': 'auto-replied' });
   ok = false;
   await assert.rejects(transport.sendMail(email), /401: Key not found/);
 });

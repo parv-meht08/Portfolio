@@ -22,7 +22,7 @@ export function brevoTransport(apiKey, { fetch = globalThis.fetch } = {}) {
         subject,
         textContent: text,
         htmlContent: html,
-        ...(headers && { headers }),
+        ...(Object.keys(headers ?? {}).length > 0 && { headers }),
       }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
